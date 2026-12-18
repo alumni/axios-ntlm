@@ -60,8 +60,9 @@ function calculateDES(key, message) {
 		desKey[i] |= (parity % 2) === 0 ? 1 : 0;
 	}
 
+	// des.js returns a plain array; callers need a Buffer (Buffer.concat, .copy)
 	const des = desjs.DES.create({ type: 'encrypt', key: desKey });
-	return des.update(message);
+	return Buffer.from(des.update(message));
 }
 
 function createNTLMResponse(challenge, ntlmhash) {
