@@ -51,6 +51,7 @@ typings/
 
 # TypeScript cache
 *.tsbuildinfo
+/lib/src/
 
 # Optional npm cache directory
 .npm
